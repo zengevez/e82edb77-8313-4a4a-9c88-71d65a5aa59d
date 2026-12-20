@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "profile": {
+    "name": "Aysel Qaybalıyeva",
+    "role": "Müəllim · Pedaqoji portfolio",
+    "location": "Azərbaycan",
+    "email": "",
+    "footer": "Təhsil, təcrübə və davamlı inkişaf."
+  },
+  "home": {
+    "id": "home",
+    "title": "Ana səhifə",
+    "heading": "Hər dərs yeni bir kəşfdir.",
+    "intro": "Müəllimlər üçün təcrübə mübadiləsi, öyrənmə resursları və pedaqoji inkişaf üçün şəxsi portfolio.",
+    "image": "assets/classroom.jpg",
+    "imageAlt": "Gün işığı ilə işıqlanan sinif otağı və müəllim masası",
+    "blocks": [
+      {"id":"welcome","type":"text","title":"Portfolioma xoş gəlmisiniz!","text":"Bu məkan müəllimlik yolumu, tədrisə yanaşmamı və təhsil sahəsində faydalı hesab etdiyim materialları bir araya gətirir. Burada həmkarlarımla paylaşmaq üçün dərs resursları və yeni ideyalar yerləşdirəcəyəm."},
+      {"id":"discover","type":"cards","title":"Portfolionu kəşf edin","text":"","items":[{"title":"Haqqımda","text":"Pedaqoji yanaşma və müəllimlik yolum.","image":"","target":"about"},{"title":"Dərs materialları","text":"Dərs planları, tapşırıqlar və faydalı resurslar.","image":"","target":"lessons"},{"title":"Peşəkar inkişaf","text":"Təlimlər, nailiyyətlər və yeni öyrənmə imkanları.","image":"","target":"development"}]}
+    ]
+  },
+  "navigation": [
+    {"id":"about","type":"page","title":"Haqqımda","heading":"Müəllimlik yolum","intro":"Tədrisə baxışım, təcrübəm və peşəkar məqsədlərim.","image":"","imageAlt":"","blocks":[{"id":"approach","type":"text","title":"Təhsilə yanaşmam","text":"Hər şagirdin fərdi öyrənmə yoluna hörmət etmək, maraq oyatmaq və dəstəkləyici sinif mühiti yaratmaq mənim üçün önəmlidir."}]},
+    {"id":"resources","type":"group","title":"Tədris resursları","children":[
+      {"id":"lessons","type":"page","title":"Dərs materialları","heading":"Dərs materialları","intro":"Müəllimlər üçün dərsdə istifadə edilə bilən materiallar.","image":"","imageAlt":"","blocks":[{"id":"lessons-welcome","type":"text","title":"Materiallar","text":"Dərs planları, iş vərəqləri və təqdimatlar burada paylaşılacaq."}]},
+      {"id":"methods","type":"page","title":"Tədris metodları","heading":"Tədris metodları","intro":"Fəal öyrənmə və interaktiv tədris üçün ideyalar.","image":"","imageAlt":"","blocks":[{"id":"methods-welcome","type":"text","title":"Təcrübə mübadiləsi","text":"Sinifdə tətbiq edilə bilən yanaşmalar və metodik tövsiyələr bu bölmədə yer alacaq."}]}
+    ]},
+    {"id":"development","type":"page","title":"Peşəkar inkişaf","heading":"Peşəkar inkişaf","intro":"Müəllimlikdə davamlı öyrənmə və inkişaf.","image":"","imageAlt":"","blocks":[{"id":"development-welcome","type":"text","title":"Təlimlər və nailiyyətlər","text":"Sertifikatlar, seminarlar və peşəkar inkişafla bağlı məlumatlar burada paylaşılacaq."}]},
+    {"id":"gallery","type":"page","title":"Fotoqalereya","heading":"Fotoqalereya","intro":"Məktəb həyatından və tədris fəaliyyətindən xatirələr.","image":"","imageAlt":"","blocks":[]},
+    {"id":"contact","type":"page","title":"Əlaqə","heading":"Gəlin əlaqədə olaq","intro":"Təhsil sahəsində fikir və təcrübə mübadiləsinə açığam.","image":"","imageAlt":"","blocks":[]}
+  ]
+}

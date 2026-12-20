@@ -1,0 +1,9 @@
+{
+  "name": "aysel-teacher-portfolio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node preview.mjs",
+    "check": "node --check assets/site.js && node --check assets/admin.js && node --check assets/text-format.js && node --check assets/contact.js && node --check assets/image-crop.js && node --check assets/portfolio-content.js && node --check assets/gallery.js && node --check preview.mjs"
+  }
+}

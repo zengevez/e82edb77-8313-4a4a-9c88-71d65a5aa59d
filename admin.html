@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="az">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>İdarəetmə | Müəllim portfoliosu</title>
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/admin.css">
+</head>
+<body class="admin-body">
+  <header class="admin-header"><a class="brand" href="index.html"><span id="admin-brand-mark"><span class="brand-mark">A</span></span><span>Portfolio<span class="admin-caption">İdarəetmə paneli</span></span></a><div class="admin-actions"><span id="status" role="status">Yüklənir…</span><a class="button secondary" href="index.html" target="_blank">Sayta bax ↗</a><button class="button primary" id="publish-open">Yayımla</button></div></header>
+  <main class="admin-layout">
+    <aside class="admin-sidebar"><button class="side-link" id="profile-button">Ümumi məlumat</button><button class="side-link" id="footer-button">Alt hissə (footer)</button><div class="side-heading"><h2>Səhifələr və menyu</h2><button class="small-button" id="add-page">+ Səhifə</button></div><div id="page-list"></div><button class="side-link" id="add-group">+ Açılan menyu</button><hr><button class="side-link" id="reset" aria-describedby="reset-hint">↺ Yayımlanmış versiyanı bərpa et</button><p class="hint reset-hint" id="reset-hint">Yayımlanmamış bütün dəyişiklikləriniz silinir və idarəetmə paneli saytın hazırda ziyarətçilərə görünən versiyasına qaytarılır.</p></aside>
+    <section class="admin-editor" id="editor"></section>
+    <aside class="preview-panel"><div class="preview-header"><div><strong>Canlı önizləmə</strong><small>Ziyarətçi görünüşü</small></div><button class="small-button" id="preview-size" aria-label="Önizləmə ölçüsünü dəyiş">Mobil görünüş</button></div><div class="preview-frame"><iframe id="preview" title="Saytın önizləməsi" src="index.html?preview=1"></iframe></div></aside>
+  </main>
+  <dialog id="publish-dialog"><form id="publish-form"><div class="dialog-title"><h2>Saytı yayımla</h2><button type="button" class="small-button" id="publish-close">✕</button></div><p>İlk dəfə sayt GitHub Pages-də qurulduqdan sonra dəyişiklikləri buradan yayımlaya bilərsiniz.</p><label>GitHub repozitoriyası<input name="repo" placeholder="istifadəçi/repozitoriya" required pattern="[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+"></label><label>Branch<input name="branch" value="main" required></label><label>GitHub giriş açarı<input name="token" type="password" required autocomplete="off" placeholder="Fine-grained personal access token"></label><p class="hint">Yalnız bu repozitoriya üçün Contents: Read and write icazəsi olan açar istifadə edin. Açar yadda saxlanılmır. <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Açar yarat ↗</a></p><p id="publish-message" role="status"></p><button class="button primary" type="submit">GitHub-a göndər</button></form></dialog>
+  <script type="module" src="assets/admin.js"></script>
+</body>
+</html>
