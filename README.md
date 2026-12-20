@@ -18,7 +18,7 @@ Node.js quraşdırılıbsa, layihənin qovluğunda `npm start` əmrini işlədin
 4. Səhifə və ya açılan menyu yaradın, məzmun blokları və şəkillər əlavə edin. Dəyişikliklər brauzerin qaralama yaddaşında avtomatik saxlanır.
 5. Yayımla düyməsinə basın. Repozitoriya adını (`istifadəçi/repozitoriya`), branch-i və yalnız bu repozitoriyaya Contents: Read and write icazəsi verilmiş GitHub fine-grained personal access token daxil edin. GitHub Pages yeniləndikdən sonra dəyişikliklər görünəcək.
 
-Giriş açarı brauzerdə daimi saxlanmır. İdarəetmə səhifəsi hamı üçün açıqdır, ancaq GitHub yazma icazəsi olan şəxs yayımlaya bilər. Qaralamalar yalnız istifadəçinin öz brauzerində saxlanır. Məzmun vizual idarəetmə panelindən yayımlanır; texniki məlumat faylı `data/site.json` repozitoriyada saxlanılır.
+Giriş açarı brauzerdə daimi saxlanmır. İdarəetmə səhifəsi istifadəçi adı və şifrə ilə açılır. Giriş cari brauzer tabının sessiyasında saxlanılır. GitHub Pages statik hostinq olduğuna görə bu giriş brauzer səviyyəsindədir və texniki olaraq keçilə bilər. Server autentifikasiyası üçün ayrıca xidmət tələb olunur. GitHub yazma icazəsi olan şəxs yayımlaya bilər. Qaralamalar yalnız istifadəçinin öz brauzerində saxlanır. Məzmun vizual idarəetmə panelindən yayımlanır; texniki məlumat faylı `data/site.json` repozitoriyada saxlanılır.
 
 Şəkil yükləndikdə kəsmə pəncərəsi açılır. Şəkli sürüşdürərək və böyüdərək onun görünəcək hissəsini seçin. Ana səhifənin dairəvi portreti və kart şəkilləri uyğun nisbətdə önizlənir. Əvvəlki şəkli yenidən kəsmək üçün Kəsimi dəyiş düyməsindən istifadə edin. Orijinal və kəsilmiş şəkil ölçüləndirilərək JSON-a əlavə olunur.
 
@@ -32,7 +32,7 @@ Başlıqlar, giriş mətnləri, məzmun blokları və kartlar vizual mətn redak
 
 ## Footer, təcrübə və yazılar
 
-Alt hissə (footer) bölməsindən loqo, ad, mətn, avtomatik və ya seçilmiş səhifə keçidləri, əlaqə məlumatları, CV keçidi, müəllif hüququ və rənglər redaktə olunur. Admin paneli `admin.html` ünvanından birbaşa açılır.
+Alt hissə (footer) bölməsindən loqo, ad, mətn, avtomatik və ya seçilmiş səhifə keçidləri, əlaqə məlumatları, CV keçidi, müəllif hüququ və rənglər redaktə olunur. Admin panelinə `admin.html` ünvanından istifadəçi adı və şifrə ilə daxil olunur.
 
 Ana səhifənin Şəklin ətrafındakı yazılar bölməsi nömrələri, mətnləri, dizaynı və sıralanmanı idarə edir. Təcrübə bölməsində tarixlər, müəssisələr, vəzifələr, loqolar, fəaliyyət təsvirləri və bacarıq etiketləri vardır. Tam CV bölməsində PDF faylı və ya xarici keçid seçilir.
 

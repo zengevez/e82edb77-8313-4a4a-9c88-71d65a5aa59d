@@ -12,6 +12,7 @@ const labels = {text:'Mətn',image:'Şəkil',cards:'Kartlar',gallery:'Fotoqalere
 const emptyPage = () => ({id:id(),type:'page',title:'Yeni səhifə',heading:'Yeni səhifə',intro:'',image:'',imageAlt:'',blocks:[]});
 let data, published, selected = 'home', selectedArticle=null, base, draftDb;
 let saveTimer;
+let pendingSave = Promise.resolve();
 let cardPreviews=[];
 let articleCardPreview=null;
 const expandedCards=new WeakSet();
@@ -59,10 +60,15 @@ function storage(mode, action) {
 function save() {
   clearTimeout(saveTimer);
   status('Saxlanılır…');
-  saveTimer = setTimeout(async () => {
-    try {await storage('readwrite',store => store.put({data,base},'current')); status('Qaralama saxlanıldı');}
-    catch {status('Qaralama saxlanmadı. Dəyişiklikləri yayımlayın.');}
-  },200);
+  saveTimer = setTimeout(saveDraft,200);
+}
+function saveDraft() {
+  clearTimeout(saveTimer);
+  saveTimer = undefined;
+  pendingSave = storage('readwrite',store => store.put({data,base},'current'))
+    .then(()=>status('Qaralama saxlanıldı'))
+    .catch(()=>status('Qaralama saxlanmadı. Dəyişiklikləri yayımlayın.'));
+  return pendingSave;
 }
 function preview() {
   $('#admin-brand-mark').innerHTML=brandMark(data.profile);
@@ -708,7 +714,13 @@ async function publish(event) {
     base=serial(snapshot);published=snapshot;save();message.textContent='Dəyişikliklər GitHub-a göndərildi. GitHub Pages yeniləndikdən sonra saytda görünəcək.';form.elements.token.value='';localStorage.setItem('portfolio-repository',repo);localStorage.setItem('portfolio-branch',branch);
   }catch(error){message.textContent=error.message;}finally{submit.disabled=false;}
 }
-async function init(){
+export async function init(logout){
+  $('#logout').onclick=async()=>{
+    $('#logout').disabled=true;
+    if(saveTimer) await saveDraft();
+    else await pendingSave;
+    logout();
+  };
   published=validate(await loadSite());base=serial(published);data=clone(published);
   try{draftDb=await openDb();const draft=await storage('readonly',store=>store.get('current'));if(draft){data=validate(draft.data);base=draft.base;}}catch{status('Qaralama yaddaşı əlçatan deyil.');}
   upgradePortfolio(data);render();status('Redaktəyə hazırdır');
@@ -717,4 +729,3 @@ async function init(){
   $('#reset').onclick=async()=>{if(!confirm('Qaralama silinsin və yayımlanmış versiya açılsın?'))return;try{published=validate(await loadSite());base=serial(published);data=upgradePortfolio(clone(published));selected='home';selectedArticle=null;changed(true);}catch(error){status(error.message);}};
   $('#publish-open').onclick=()=>{const form=$('#publish-form');form.elements.repo.value=localStorage.getItem('portfolio-repository')||'';form.elements.branch.value=localStorage.getItem('portfolio-branch')||'main';$('#publish-message').textContent='';$('#publish-dialog').showModal();};$('#publish-close').onclick=()=>{$('#publish-form').elements.token.value='';$('#publish-dialog').close();};$('#publish-form').onsubmit=publish;
 }
-init().catch(error=>status(error.message));
